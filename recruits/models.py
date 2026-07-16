@@ -21,7 +21,10 @@ class Recruit(BaseModel):
         Captain,
         on_delete=models.CASCADE,
         related_name="recruits",
+        null=True,
+        blank=True,
     )
+    
 
     full_name = models.CharField(max_length=200)
 

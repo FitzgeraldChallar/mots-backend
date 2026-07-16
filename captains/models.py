@@ -11,6 +11,15 @@ class Captain(BaseModel):
         ("Female", "Female"),
     ]
 
+    AGE_RANGE_CHOICES = [
+        ("12-18", "12 - 18"),
+        ("19-26", "19 - 26"),
+        ("27-35", "27 - 35"),
+        ("36-50", "36 - 50"),
+        ("51-75", "51 - 75"),
+        ("76+", "76 and above"),
+    ]
+
     event = models.ForeignKey(
         Event,
         on_delete=models.CASCADE,
@@ -28,6 +37,17 @@ class Captain(BaseModel):
     gender = models.CharField(
         max_length=10,
         choices=GENDER_CHOICES,
+    )
+
+    age_range = models.CharField(
+        max_length=10,
+        choices=AGE_RANGE_CHOICES,
+        default="19-26",
+    )
+
+    whatsapp_number = models.CharField(
+        max_length=20,
+        blank=True,
     )
 
     phone = models.CharField(

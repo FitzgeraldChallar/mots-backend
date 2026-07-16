@@ -100,6 +100,9 @@ class CaptainDashboardSerializer(serializers.ModelSerializer):
         fields = [
             "captain_code",
             "full_name",
+            "age_range",
+            "phone",
+            "whatsapp_number",
             "church_branch",
             "zone",
             "target",

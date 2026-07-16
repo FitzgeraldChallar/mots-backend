@@ -30,7 +30,9 @@ class CaptainAdmin(admin.ModelAdmin):
     list_display = (
         "captain_code",
         "full_name",
+        "age_range",
         "phone",
+        "whatsapp_number",
         "target",
         "recruit_count",
         "progress_percentage",
@@ -39,6 +41,19 @@ class CaptainAdmin(admin.ModelAdmin):
     )
     readonly_fields = (
         "captain_code",
+        "full_name",
+        "age_range",
+        "phone",
+        "gender",
+        "email",
+        "church_branch",
+        "zone",
+        "occupation",
+        "address",
+        "whatsapp_number",
+        "target",
+        "recruit_count",
+        "event",
         "performance_summary",
     )
     fieldsets = (
@@ -49,7 +64,9 @@ class CaptainAdmin(admin.ModelAdmin):
                     "captain_code",
                     "full_name",
                     "gender",
+                    "age_range",
                     "phone",
+                    "whatsapp_number",
                     "email",
                     "church_branch",
                     "zone",
@@ -69,6 +86,7 @@ class CaptainAdmin(admin.ModelAdmin):
         "captain_code",
         "full_name",
         "phone",
+        "whatsapp_number",
     )
     list_filter = (
         "event",

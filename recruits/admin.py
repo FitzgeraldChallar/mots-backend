@@ -13,6 +13,19 @@ class RecruitAdmin(admin.ModelAdmin):
         "created_at",
     )
 
+    readonly_fields = (
+        "full_name",
+        "phone",
+        "event",
+        "gender",
+        "phone",
+        "church",
+        "community",
+        "captain",
+        "event",
+        "created_at",
+    )
+
     search_fields = (
         "full_name",
         "phone",

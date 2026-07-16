@@ -7,7 +7,11 @@ from events.utils import get_active_event
 
 class RecruitSerializer(serializers.ModelSerializer):
 
-    captain_code = serializers.CharField(write_only=True)
+    captain_code = serializers.CharField(
+       write_only=True,
+       required=False,
+       allow_blank=True,
+    )
 
     class Meta:
         model = Recruit
@@ -32,26 +36,33 @@ class RecruitSerializer(serializers.ModelSerializer):
         )
 
     def validate(self, attrs):
+      code = attrs.pop("captain_code", "").strip()
 
-        code = attrs.pop("captain_code")
+      event = get_active_event()
 
-        event = get_active_event()
+      attrs["event"] = event
 
+      # Recruit registered with a Captain
+      if code:
         try:
             captain = Captain.objects.get(
                 captain_code=code,
                 event=event,
             )
 
-        except Captain.DoesNotExist:
+            attrs["captain"] = captain
 
+        except Captain.DoesNotExist:
             raise serializers.ValidationError(
                 {
                     "captain_code": "Invalid Captain Code."
                 }
             )
 
-        attrs["captain"] = captain
-        attrs["event"] = event
+      # Recruit registered without a Captain
+      else:
+        attrs["captain"] = None
 
-        return attrs
+      return attrs
+    
+    
